@@ -1,0 +1,31 @@
+# 書き方は docs/episode-guide.md を参照
+number: 999
+subject: 題材の名前
+title: 題名(100 文字以内)
+summary: |
+  動画の説明文。
+tags: [暮らしの工夫]
+
+sources:
+  - id: main
+    title: 出典の名前
+    url: https://example.com/
+
+scenes:
+  - heading: 見出し
+    headingColor: ink
+    visual: { type: illustration, file: scene1.svg }
+    sources: [main]
+    lines:
+      - 最初のひと言で、*驚き*を伝える。
+      - { text: 読みを直したい行は read を書く。, read: よみをなおしたい ぎょうは、リードを かく。 }
+
+  - heading: 数字で見ると
+    visual:
+      type: compare
+      before: { label: ふつうの場合, value: 1, unit: 倍 }
+      after: { label: 工夫した場合, value: 3, unit: 倍 }
+    sources: [main]
+    lines:
+      - ふつうと比べると、
+      - こんなに違います。

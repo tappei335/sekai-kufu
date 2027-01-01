@@ -1,0 +1,66 @@
+name: shorts
+on:
+  pull_request:
+    paths: ["shorts/**", ".github/workflows/shorts.yml"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 書き出すエピソード名(shorts/episodes の下のフォルダ名)
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: shorts-${{ github.ref }}-${{ inputs.episode }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: shorts
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: shorts/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu24.04-0.27.0
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: pick
+        name: 書き出すエピソードを決める
+        env:
+          EPISODE: ${{ inputs.episode }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$EPISODE" ]; then list="$EPISODE"
+          else list=$(git diff --name-only --diff-filter=d "$BASE"...HEAD -- episodes | cut -d/ -f3 | grep -v '^_' | sort -u || true); fi
+          printf '%s\n' "$list" > "$RUNNER_TEMP/episodes"
+          [ -z "$list" ] || echo "found=1" >> "$GITHUB_OUTPUT"
+      - if: steps.pick.outputs.found
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: shorts/package-lock.json }
+      - if: steps.pick.outputs.found
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npx playwright install --with-deps chromium
+          curl -sf --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:50021/version
+      - if: steps.pick.outputs.found
+        name: 動画を書き出す
+        run: |
+          failed=0
+          while read -r slug; do npm run shorts -- build "$slug" </dev/null || failed=1; done < "$RUNNER_TEMP/episodes"
+          exit $failed
+      - if: always() && steps.pick.outputs.found
+        uses: actions/upload-artifact@v4
+        with: { name: videos, path: shorts/output, retention-days: 14 }

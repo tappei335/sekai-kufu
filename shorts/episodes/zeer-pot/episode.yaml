@@ -1,0 +1,68 @@
+number: 1
+subject: ジーアポット
+title: 電気ゼロで野菜が長持ち。土のつぼ2つでできる冷蔵庫
+summary: |
+  大小2つの土のつぼと、濡れた砂。それだけで食べ物を冷やす「ジーアポット(ポット・イン・ポット)」のしくみを紹介します。
+tags: [ジーアポット, 気化熱, 冷蔵庫, ナイジェリア, 暮らしの工夫]
+
+sources:
+  - id: time
+    title: "TIME: Best Inventions of 2001"
+    url: https://content.time.com/time/specials/packages/article/0,28804,1936165_1936254_1936632,00.html
+  - id: natgeo
+    title: "National Geographic: Mohammed Bah Abba(2016)"
+    url: https://www.nationalgeographic.com/science/article/mohammed-bah-abba-explorer-moments-cooling-technology-helping-Africans
+  - id: wikipedia
+    title: "Wikipedia: Pot-in-pot refrigerator"
+    url: https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator
+
+scenes:
+  - heading: 電気ゼロの冷蔵庫
+    headingColor: ink
+    visual: { type: illustration, file: hook.svg }
+    sources: [time]
+    lines:
+      - 電気を使わない*冷蔵庫*が、あるんです。
+      - { text: "材料は、*土のつぼ*2つと、砂と水だけ。", read: 材料は、土の壺、二つと、砂と水だけ。 }
+
+  - heading: つぼの中に、つぼ
+    visual: { type: illustration, file: build.svg }
+    sources: [time, natgeo]
+    lines:
+      - 大きなつぼに、小さなつぼを入れて、
+      - すき間に*濡れた砂*を詰めます。
+      - 上から濡れた布をかければ、完成。
+
+  - heading: 水が熱を連れ出す
+    visual: { type: illustration, file: cooling.svg }
+    sources: [time, natgeo]
+    lines:
+      - 砂の水分が、つぼの表面から*蒸発*。
+      - そのとき、内側の*熱を奪っていく*んです。
+      - 汗が乾くと涼しいのと、同じしくみ。
+
+  - heading: ナスの日持ちは
+    visual:
+      type: compare
+      before: { label: ふつうに置いた場合, value: 3, unit: 日 }
+      after: { label: つぼに入れた場合, value: 27, unit: 日 }
+    sources: [time]
+    lines:
+      - ふつうは3日でいたむナスが、
+      - なんと*27日*もったと報じられました。
+
+  - heading: つぼ職人の家の知恵
+    headingColor: ink
+    visual: { type: illustration, file: village.svg }
+    sources: [natgeo]
+    lines:
+      - 広めたのは、ナイジェリアの教師、
+      - つぼ作りの家に生まれた、*バー・アッバ*さん。
+      - 10万個以上のつぼが、各地に届きました。
+
+  - heading: 苦手なのは、湿気
+    visual: { type: illustration, file: climate.svg }
+    sources: [wikipedia]
+    lines:
+      - ただし、*湿気の多い場所*は苦手。
+      - 乾いた土地だからこそ生きる、工夫です。

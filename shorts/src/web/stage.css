@@ -1,0 +1,47 @@
+/* 1080×1920。Shorts の操作ボタンに隠れないよう、文字は y 170〜1540 に収める */
+:root { --ink: #16202e; --sun: #ffd23f; --clay: #c65a32; --water: #2f7de1; --leaf: #3e8e5a; }
+* { margin: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+#stage, .scene, .art { position: absolute; inset: 0; }
+.scene { overflow: hidden; }
+
+.plate {
+  position: absolute; left: 72px; top: 170px; display: flex; align-items: center; z-index: 50;
+  font: 900 34px/1 "Zen Kaku Gothic New"; color: var(--ink); background: #fff; border: 5px solid var(--ink);
+}
+.plate b { background: var(--ink); color: #fff; padding: 13px 18px; font-variant-numeric: tabular-nums; }
+.plate span { padding: 13px 20px; }
+
+.heading {
+  position: absolute; left: 72px; right: 72px; top: 268px; font: 400 104px/1.2 "Dela Gothic One";
+  word-break: auto-phrase; text-wrap: balance; animation: rise .45s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+/* 1 コマ目から見出しを見せ、スワイプされる前に題材を伝える */
+.scene:first-child .heading { animation: none; }
+.caption {
+  position: absolute; left: 90px; right: 90px; top: 1300px; height: 220px; display: grid; place-items: center;
+  text-align: center; color: #fff; font: 900 68px/1.45 "Zen Kaku Gothic New"; z-index: 60;
+}
+.caption p {
+  word-break: auto-phrase; text-wrap: balance; -webkit-text-stroke: 20px var(--ink); paint-order: stroke fill;
+  stroke-linejoin: round; animation: pop .16s ease-out both;
+}
+.caption em { font-style: normal; white-space: nowrap; color: var(--sun); }
+
+.photo { width: 100%; height: 100%; object-fit: cover; animation: push 9s linear both; }
+.shade { position: absolute; inset: 0; background: linear-gradient(#0009, #0000 32%, #0000 60%, #0008); }
+.credit { position: absolute; left: 72px; top: 1560px; font: 900 24px "Zen Kaku Gothic New"; color: #fff; }
+
+.compare { background: var(--leaf); display: grid; align-content: start; gap: 54px; padding: 600px 72px 0; }
+.bar { color: #fff; animation: rise .4s ease-out both; }
+.bar .label { font: 900 46px "Zen Kaku Gothic New"; }
+.bar .value { font: 400 88px/1.1 "Dela Gothic One"; }
+.bar .value small { font-size: .55em; margin-left: 8px; }
+.bar i { display: block; height: 74px; background: #fff; border: 6px solid var(--ink); transform-origin: left; animation: grow .8s cubic-bezier(.3, 0, .2, 1) both; }
+.bar.after .value { font-size: 190px; color: var(--sun); }
+.bar.after i { background: var(--sun); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(46px); } }
+@keyframes pop { from { opacity: .2; transform: scale(.94); } }
+@keyframes push { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+@keyframes grow { from { transform: scaleX(0); } }
