@@ -1,0 +1,4 @@
+services:
+  voicevox:
+    image: voicevox/voicevox_engine:cpu-ubuntu24.04-0.27.0
+    ports: ["127.0.0.1:50021:50021"]

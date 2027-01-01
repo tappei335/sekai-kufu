@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#ffc52e"/>
+  <circle class="pop" cx="540" cy="880" r="240" fill="var(--clay)" stroke="var(--ink)" stroke-width="11"/>
+  <!-- --l1 は 2 行目のセリフが始まる時刻。--d に渡すと、そこで動き出す -->
+  <rect class="rise" style="--d:var(--l1)" x="390" y="760" width="300" height="240" rx="30" fill="#fff" stroke="var(--ink)" stroke-width="11"/>
+</svg>

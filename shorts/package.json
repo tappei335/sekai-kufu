@@ -1,0 +1,24 @@
+{
+  "name": "sekai-kufu-shorts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "shorts": "node src/cli.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "6.0.1",
+    "@fontsource/zen-kaku-gothic-new": "6.0.1",
+    "playwright": "1.63.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

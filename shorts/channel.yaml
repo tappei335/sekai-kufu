@@ -1,0 +1,12 @@
+# 全エピソード共通の設定
+name: 世界の工夫図鑑
+voice:
+  style: 13        # VOICEVOX のスタイル ID(13 = 青山龍星・ノーマル)
+  speed: 1.15
+  intonation: 1.1
+bgm:
+  volume: 0.32     # 0 で無音。file を書くとその音源を使う(省略時は自動で作曲)
+  # file: assets/bgm.mp3
+youtube:
+  categoryId: "27" # 教育
+  hashtags: [世界の工夫図鑑, 雑学, Shorts]
